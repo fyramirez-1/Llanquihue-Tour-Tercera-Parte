@@ -1,50 +1,37 @@
 package app;
 
-import model.Direccion;
-import model.persona;
 import model.empleado;
+import service.EmpleadoService;
+import util.ArchivoUtil;
 
 public class main {
 
     public static void main(String[] args) {
 
-        Direccion d1 = new Direccion(
-                "Los Volcanes 123",
-                "Llanquihue");
+        EmpleadoService servicio = new EmpleadoService();
 
-        Direccion d2 = new Direccion(
-                "Costanera 456",
-                "Puerto Varas");
+        // Cargar empleados desde el archivo CSV
+        servicio.getEmpleados().addAll(
+                ArchivoUtil.cargarEmpleados("data/empleados.csv"));
 
-        Direccion d3 = new Direccion(
-                "Angelmó 789",
-                "Puerto Montt");
+        System.out.println("LISTA DE EMPLEADOS");
+        System.out.println("===================");
 
-        persona cliente = new persona(
-                "Fernanda Ramirez",
-                "12345678-9",
-                d1);
+        servicio.mostrarEmpleados();
 
-        empleado guia = new empleado(
-                "Rodrigo Olguin",
-                "12345678-9",
-                d2,
-                "Guia Turistica");
+        System.out.println("\nBUSQUEDA POR RUT");
+        System.out.println("===================");
 
-        empleado operador = new empleado(
-                "Cinthya Agatha",
-                "12345678-9",
-                d3,
-                "Operador");
+        empleado encontrado =
+                servicio.buscarPorRut("11111111-1");
 
-        System.out.println(cliente);
+        if (encontrado != null) {
 
-        System.out.println("----------------");
+            System.out.println(encontrado);
 
-        System.out.println(guia);
+        } else {
 
-        System.out.println("----------------");
-
-        System.out.println(operador);
+            System.out.println("Empleado no encontrado");
+        }
     }
 }
